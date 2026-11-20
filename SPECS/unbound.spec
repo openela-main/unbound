@@ -34,7 +34,7 @@
 Summary: Validating, recursive, and caching DNS(SEC) resolver
 Name: unbound
 Version: 1.16.2
-Release: 5.14%{?extra_version:.%{extra_version}}%{?dist}.4
+Release: 5.14%{?extra_version:.%{extra_version}}%{?dist}.5
 License: BSD
 Url: https://www.unbound.net/
 Source: https://www.unbound.net/downloads/%{name}-%{version}%{?extra_version}.tar.gz
@@ -112,6 +112,10 @@ Patch22: unbound-1.26.1-CVE-2026-81642-test.patch
 Patch23: unbound-1.26.1-CVE-2026-82717.patch
 # https://github.com/NLnetLabs/unbound/commit/5d89e0c2a7577e78f8a8433b940b20819efc262e
 Patch24: unbound-1.26.1-CVE-2026-82717-test.patch
+# https://github.com/NLnetLabs/unbound/commit/6a31e470f80a6e5c559ebe7fd4cfc0582d3b6d0a
+Patch25: unbound-1.25.1-CVE-2026-33278.patch
+# https://github.com/NLnetLabs/unbound/commit/b46ff5c18eafa055378b7105c9c5e77454291a47
+Patch26: unbound-1.25.1-CVE-2026-33278-test.patch
 
 
 BuildRequires: gdb
@@ -236,6 +240,8 @@ pushd %{pkgname}
 %patch22 -p2 -b .CVE-2026-81642-test
 %patch23 -p2 -b .CVE-2026-82717
 %patch24 -p2 -b .CVE-2026-82717-test
+%patch25 -p2 -b .CVE-2026-33278
+%patch26 -p2 -b .CVE-2026-33278-test
 
 # copy common doc files - after here, since it may be patched
 cp -pr doc pythonmod libunbound ../
@@ -502,6 +508,10 @@ popd
 %verify(not md5 size mtime) %{_sharedstatedir}/%{name}/root.key
 
 %changelog
+* Tue Nov 10 2026 Petr Menšík <pemensik@redhat.com> - 1.16.2-5.14.5
+- Prevent Unbound DNSSEC Validator Use-After-Free via Deep Copy Pointer
+  Overwrite (CVE-2026-33278)
+
 * Mon Sep 21 2026 Petr Menšík <pemensik@redhat.com> - 1.16.2-5.14.4
 - Prevent heap corruption during CNAME synthesis (CVE-2026-82717)
 
