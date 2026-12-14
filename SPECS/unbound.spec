@@ -30,7 +30,7 @@
 
 Summary: Validating, recursive, and caching DNS(SEC) resolver
 Name: unbound
-Version: 1.26.1
+Version: 1.26.3
 Release: 1%{?extra_version:.%{extra_version}}%{?dist}
 License: BSD
 Url: https://nlnetlabs.nl/projects/unbound/
@@ -514,6 +514,13 @@ popd
 %{_prefix}/lib/dracut/modules.d/99unbound
 
 %changelog
+* Thu Dec 10 2026 Petr Menšík <pemensik@redhat.com> - 1.26.3-1
+- Update to 1.26.3 (CVE-2026-129515)
+- Fixes CVEs in 1.26.3: CVE-2026-129515 CVE-2026-134904
+  CVE-2026-134909 CVE-2026-134918 CVE-2026-137154 CVE-2026-134912
+- Fixed CVEs in 1.26.2: CVE-2026-50106 CVE-2026-96405
+  CVE-2026-109125 CVE-2026-35501
+
 * Tue Sep 22 2026 Petr Menšík <pemensik@redhat.com> - 1.26.1-1
 - Update to 1.26.1
 - Fixes CVEs: CVE-2026-82717 CVE-2026-81634 CVE-2026-81642
