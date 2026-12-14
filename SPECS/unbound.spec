@@ -34,7 +34,7 @@
 Summary: Validating, recursive, and caching DNS(SEC) resolver
 Name: unbound
 Version: 1.16.2
-Release: 5.14%{?extra_version:.%{extra_version}}%{?dist}.5
+Release: 5.14%{?extra_version:.%{extra_version}}%{?dist}.6
 License: BSD
 Url: https://www.unbound.net/
 Source: https://www.unbound.net/downloads/%{name}-%{version}%{?extra_version}.tar.gz
@@ -116,7 +116,8 @@ Patch24: unbound-1.26.1-CVE-2026-82717-test.patch
 Patch25: unbound-1.25.1-CVE-2026-33278.patch
 # https://github.com/NLnetLabs/unbound/commit/b46ff5c18eafa055378b7105c9c5e77454291a47
 Patch26: unbound-1.25.1-CVE-2026-33278-test.patch
-
+# https://github.com/NLnetLabs/unbound/commit/23ce5c3b5d2e28160abe81a5cb9cc2741ca4f5f6
+Patch27: unbound-1.26.3-CVE-2026-129515.patch
 
 BuildRequires: gdb
 BuildRequires: gcc, make
@@ -242,6 +243,7 @@ pushd %{pkgname}
 %patch24 -p2 -b .CVE-2026-82717-test
 %patch25 -p2 -b .CVE-2026-33278
 %patch26 -p2 -b .CVE-2026-33278-test
+%patch27 -p1 -b .CVE-2026-129515
 
 # copy common doc files - after here, since it may be patched
 cp -pr doc pythonmod libunbound ../
@@ -508,6 +510,10 @@ popd
 %verify(not md5 size mtime) %{_sharedstatedir}/%{name}/root.key
 
 %changelog
+* Thu Dec 10 2026 Fedor Vorobev <fvorobev@redhat.com> - 1.16.2-5.14.6
+- Prevent crash on empty CNAME RRset on ANY and RRSIG queries
+  (CVE-2026-129515)
+
 * Tue Nov 10 2026 Petr Menšík <pemensik@redhat.com> - 1.16.2-5.14.5
 - Prevent Unbound DNSSEC Validator Use-After-Free via Deep Copy Pointer
   Overwrite (CVE-2026-33278)
